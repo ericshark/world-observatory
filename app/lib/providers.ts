@@ -41,12 +41,21 @@ export async function requestJson(
   url: string,
   fetcher: typeof fetch = fetch,
 ): Promise<unknown> {
-  const response = await fetcher(url, {
-    signal: AbortSignal.timeout(30_000),
-    cache: "no-store",
-  });
+  let response: Response;
+  try {
+    response = await fetcher(url, {
+      signal: AbortSignal.timeout(30_000),
+      cache: "no-store",
+    });
+  } catch (error) {
+    throw new Error(`Request failed for ${new URL(url).pathname}`, {
+      cause: error,
+    });
+  }
   if (!response.ok)
-    throw new Error(`Provider returned HTTP ${response.status}`);
+    throw new Error(
+      `Provider returned HTTP ${response.status} for ${new URL(url).pathname}`,
+    );
   return response.json();
 }
 

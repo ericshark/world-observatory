@@ -30,7 +30,8 @@ export function createMetricsCache(
           dataset = next;
           status = "fresh";
           refreshFailed = false;
-        } catch {
+        } catch (error) {
+          console.error("Metrics refresh failed", error);
           refreshFailed = true;
         } finally {
           pending = null;
