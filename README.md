@@ -19,6 +19,6 @@ pnpm install --frozen-lockfile
 pnpm dev --port 3001
 ```
 
-Open [localhost:3001](http://localhost:3001). Use `pnpm data:refresh` to regenerate the bundled dataset.
+Open [localhost:3000](http://localhost:3000). If that port is taken, Next.js uses the next free one and prints it. Use `pnpm data:refresh` to regenerate the bundled dataset.
 
 [Methodology, sources, and controls](docs/methodology.md)
