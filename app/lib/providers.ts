@@ -37,6 +37,13 @@ export function finite(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value);
 }
 
+// The IMF's CDN rejects Node's default "node" User-Agent with HTTP 403.
+const REQUEST_HEADERS = {
+  Accept: "application/json",
+  "User-Agent":
+    "world-observatory/1.0 (+https://world-observatory.ericzwierzynski.dev)",
+};
+
 export async function requestJson(
   url: string,
   fetcher: typeof fetch = fetch,
@@ -44,6 +51,7 @@ export async function requestJson(
   let response: Response;
   try {
     response = await fetcher(url, {
+      headers: REQUEST_HEADERS,
       signal: AbortSignal.timeout(30_000),
       cache: "no-store",
     });
